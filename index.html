@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>基础款T恤穿搭指南：正肩 vs 落肩</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Warm Neutral Harmony (Cream background, Charcoal text, Sand & Sage accents) -->
+    <!-- Application Structure Plan: The SPA is structured logically for educational exploration. It starts with an introductory hero section explaining the core concepts visually using Canvas layout. The second section is an interactive "Body Type Clinic". The third section uses a Radar Chart to map the two styles against different scenarios. The fourth section is a quick summary. The final section is an interactive AI Stylist using the Gemini API. -->
+    <!-- Visualization & Content Choices: Canvas for T-shirt diagrams (NO SVG), JS for interactive body type selection, Chart.js for radar chart, Gemini API for dynamic AI styling advice. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    
+    <style>
+        /* Base palette config for tailwind */
+        :root {
+            --bg-color: #fdfbf7;
+            --text-main: #2d3748;
+            --accent-sand: #d4b59e;
+            --accent-sage: #8caba8;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* Strict Chart Container Styling as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Interactive Tab Styles */
+        .btn-body-type {
+            transition: all 0.3s ease;
+        }
+        .btn-active {
+            background-color: var(--accent-sand);
+            color: white;
+            border-color: var(--accent-sand);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .btn-inactive {
+            background-color: white;
+            color: var(--text-main);
+            border-color: #e2e8f0;
+        }
+        .btn-inactive:hover {
+            border-color: var(--accent-sand);
+            color: var(--accent-sand);
+        }
+
+        /* T-Shirt Canvas Wrapper */
+        .canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="w-full py-12 px-4 text-center border-b border-gray-200">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight">T恤版型解析：正肩 vs 落肩</h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">看似简单的基础款T恤，肩线位置的毫厘之差，决定了整体的气质、舒适度以及对身材的修饰效果。深入了解两者的区别，找到最适合你的那件"完美T恤"。</p>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl mx-auto px-4 py-10 space-y-16">
+
+        <!-- Section 1: Core Differences -->
+        <section id="core-difference">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-semibold mb-2">核心区别一览</h2>
+                <p class="text-gray-600">本区块详细对比了正肩与落肩在结构和视觉感受上的根本差异。注意观察红色的“肩峰点”。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Regular Fit Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-[#8caba8]">正肩 T恤 (Regular Fit)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-regular" width="280" height="210"></canvas>
+                    </div>
+                    <ul class="text-left space-y-3 w-full max-w-xs mx-auto text-gray-700">
+                        <li class="flex items-start"><span class="mr-2">📏</span> <strong>肩线位置：</strong> 刚好落在肩膀最高点（肩峰）或稍微靠内一点。</li>
+                        <li class="flex items-start"><span class="mr-2">👔</span> <strong>视觉感受：</strong> 干净利落、精神挺拔、具有一定的"骨架感"和正式感。</li>
+                        <li class="flex items-start"><span class="mr-2">🧵</span> <strong>剪裁特点：</strong> 袖窿较小，衣身相对合体，贴合人体自然曲线。</li>
+                    </ul>
+                </div>
+
+                <!-- Drop Shoulder Card -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-[#d4b59e]">落肩 T恤 (Drop Shoulder)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="canvas-drop" width="280" height="210"></canvas>
+                    </div>
+                    <ul class="text-left space-y-3 w-full max-w-xs mx-auto text-gray-700">
+                        <li class="flex items-start"><span class="mr-2">📏</span> <strong>肩线位置：</strong> 明显低于肩膀最高点，垂落在手臂上臂处。</li>
+                        <li class="flex items-start"><span class="mr-2">🛹</span> <strong>视觉感受：</strong> 慵懒随性、休闲街头、自带Oversize的宽松体积感。</li>
+                        <li class="flex items-start"><span class="mr-2">🧵</span> <strong>剪裁特点：</strong> 袖窿宽大，衣身呈直线型或茧型，模糊了真实的肩部轮廓。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Body Type Clinic -->
+        <section id="body-type-clinic" class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-gray-200">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-semibold mb-2">体型适配诊断室</h2>
+                <p class="text-gray-600">选择您的体型特征，获取专属的T恤版型挑选建议。此功能通过动态展现内容，帮助您快速找到适合自己的穿搭策略。</p>
+            </div>
+
+            <!-- Interactive Controls -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8" id="body-type-buttons">
+                <button onclick="updateBodyType('broad', this)" class="btn-body-type btn-active px-6 py-2 border rounded-full font-medium">宽肩星人</button>
+                <button onclick="updateBodyType('narrow', this)" class="btn-body-type btn-inactive px-6 py-2 border rounded-full font-medium">窄肩 / 溜肩</button>
+                <button onclick="updateBodyType('thick', this)" class="btn-body-type btn-inactive px-6 py-2 border rounded-full font-medium">背厚 / 微胖</button>
+                <button onclick="updateBodyType('skinny', this)" class="btn-body-type btn-inactive px-6 py-2 border rounded-full font-medium">偏瘦体型</button>
+            </div>
+
+            <!-- Dynamic Content Display -->
+            <div id="result-container" class="bg-[#fdfbf7] p-6 md:p-8 rounded-xl border border-[#d4b59e] min-h-[200px] flex flex-col justify-center">
+                <h3 id="result-title" class="text-2xl font-bold mb-3 text-center">宽肩星人</h3>
+                <div id="result-recommendation" class="text-lg font-semibold text-center mb-4 text-[#8caba8]">✅ 首选：正肩 (Regular) / ⚠️ 谨慎：面料硬挺的落肩</div>
+                <p id="result-desc" class="text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
+                    正肩T恤的肩线能很好地贴合你的本来肩宽，显得人精神挺拔。落肩款如果面料较硬，会在肩头外侧由于布料堆积凸起，显得人更壮（像穿了铠甲）；如果非要穿落肩，必须选择面料极其垂坠（如莫代尔、天丝棉）的款式来弱化肩部体积。
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: Scenario & Style Radar (Data Viz) -->
+        <section id="scenario-analysis">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-semibold mb-2">场景与风格雷达图</h2>
+                <p class="text-gray-600">通过多维数据可视化，直观对比两种版型在不同生活场景和穿着诉求下的表现优劣。图表支持鼠标悬停查看详细数据。</p>
+            </div>
+
+            <!-- STRICT CHART CONTAINER -->
+            <div class="chart-container">
+                <canvas id="scenarioChart"></canvas>
+            </div>
+            
+            <div class="mt-6 text-center text-sm text-gray-500 max-w-2xl mx-auto">
+                说明：分数越高（满分10），代表在该维度下表现越好或越适配。正肩在职场和修身方面占优，落肩在舒适度和街头感上胜出。
+            </div>
+        </section>
+
+        <!-- Section 4: Quick Summary Checklist -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-[#8caba8] bg-opacity-10 p-6 rounded-xl border border-[#8caba8] border-opacity-30">
+                <h4 class="text-xl font-bold mb-3 flex items-center"><span class="mr-2">👔</span> 应该选「正肩」的场景</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• 搭配西装外套、夹克等作为内搭时（避免袖子堆积）。</li>
+                    <li>• 职场通勤，需要展现专业、干练形象。</li>
+                    <li>• 偏正式的约会或商务休闲聚会。</li>
+                    <li>• 想要展现健身后的胸肌和手臂线条。</li>
+                </ul>
+            </div>
+            <div class="bg-[#d4b59e] bg-opacity-10 p-6 rounded-xl border border-[#d4b59e] border-opacity-30">
+                <h4 class="text-xl font-bold mb-3 flex items-center"><span class="mr-2">🛹</span> 应该选「落肩」的场景</h4>
+                <ul class="space-y-2 text-gray-700">
+                    <li>• 周末居家放松、下楼散步等纯休闲时光。</li>
+                    <li>• 搭配工装裤、阔腿裤走Cityboy或街头风。</li>
+                    <li>• 进行轻度运动或跳舞（需大幅度挥动手臂）。</li>
+                    <li>• 想要掩盖上半身身材缺陷（太瘦或溜肩）。</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 5: AI Personal Stylist -->
+        <section id="ai-stylist" class="bg-gradient-to-br from-[#fdfbf7] to-[#f5f0ea] rounded-2xl p-6 md:p-10 shadow-sm border border-[#d4b59e] mt-4">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl font-semibold mb-3 flex justify-center items-center gap-2">✨ AI 专属穿搭顾问</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">描述你的具体身材细节、想要搭配的下装，或者即将出席的场合，AI 造型师将为你提供量身定制的 T 恤版型建议。</p>
+            </div>
+            <div class="max-w-3xl mx-auto flex flex-col gap-4">
+                <textarea id="ai-prompt-input" rows="3" class="w-full p-4 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#8caba8] focus:border-transparent outline-none resize-none" placeholder="例如：我身高175，有点小肚子，下半身想搭配一条宽松的日系工装裤，周末去逛街喝咖啡，推荐穿什么版型？"></textarea>
+                <button id="ai-submit-btn" class="self-end bg-[#2d3748] text-white px-8 py-3 rounded-full font-medium hover:bg-[#4a5568] transition-colors flex items-center gap-2 shadow-sm">
+                    获取专属建议 ✨
+                </button>
+                
+                <div id="ai-loading" class="hidden flex-col items-center justify-center py-8">
+                    <div class="animate-spin rounded-full h-10 w-10 border-4 border-gray-200 border-t-[#8caba8] mb-4"></div>
+                    <p class="text-gray-500 text-sm">AI 造型师正在思考你的专属穿搭方案...</p>
+                </div>
+
+                <div id="ai-result-container" class="hidden bg-white p-6 rounded-xl border border-gray-200 shadow-sm mt-4">
+                    <h4 class="font-bold text-lg mb-4 text-[#2d3748] flex items-center gap-2">👗 穿搭建议</h4>
+                    <div id="ai-result-content" class="text-gray-700 leading-relaxed whitespace-pre-wrap space-y-2"></div>
+                </div>
+                
+                <div id="ai-error" class="hidden bg-red-50 text-red-600 p-4 rounded-xl border border-red-200 mt-4 text-center">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-gray-400 text-sm border-t border-gray-200">
+        &copy; 2026 基础服饰研究中心. Created for educational purposes.
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Data Store for Interactive Clinic
+        const bodyTypeData = {
+            'broad': {
+                title: '宽肩星人',
+                recommendation: '✅ 首选：正肩 (合身) / ⚠️ 谨慎：面料硬挺的落肩',
+                desc: '正肩T恤的肩线能很好地贴合你的本来肩宽，显得人精神挺拔。落肩款如果面料较硬，会在肩头外侧由于布料堆积凸起，显得人更壮（像穿了铠甲）；如果非要穿落肩，必须选择面料极其垂坠（如莫代尔、天丝棉）的款式来弱化肩部体积。'
+            },
+            'narrow': {
+                title: '窄肩 / 溜肩',
+                recommendation: '✅ 首选：落肩 (Drop Shoulder) 或 微落肩',
+                desc: '这是落肩款式的天选体型！落肩设计的肩线下移，能在视觉上横向拉宽肩部比例，完美掩盖真实肩宽，修饰溜肩线条，让你看起来更具力量感或带来慵懒休闲感。穿正肩反而会完全暴露窄肩、头大肩窄的缺点。'
+            },
+            'thick': {
+                title: '背厚 / 微胖',
+                recommendation: '✅ 首选：正肩 (合身但不紧绷) / ❌ 避开：过度宽大的落肩',
+                desc: '很多人误以为胖就该穿宽松落肩遮肉，其实不然。正肩款式带有一定的"骨架感"，能帮你重塑上半身轮廓，显得相对利落。过度宽大的落肩款容易在胸背处产生多余褶皱，在视觉上横向膨胀，反而显得邋遢臃肿。'
+            },
+            'skinny': {
+                title: '偏瘦 / 纸片人',
+                recommendation: '✅ 首选：落肩 (Drop Shoulder) / 面料需有一定厚度',
+                desc: '偏瘦体型穿过于合身的正肩容易显得单薄、像未成年。落肩款式自带的宽松量感（Oversize效果）可以很好地增加上半身的体积感，搭配重磅面料（如200g以上纯棉），能让整体穿搭更有层次和分量感。'
+            }
+        };
+
+        // Core Interaction Handling for Buttons
+        function updateBodyType(type, buttonElement) {
+            const data = bodyTypeData[type];
+            document.getElementById('result-title').innerText = data.title;
+            document.getElementById('result-recommendation').innerText = data.recommendation;
+            document.getElementById('result-desc').innerText = data.desc;
+
+            const recEl = document.getElementById('result-recommendation');
+            if(data.recommendation.includes('正肩')) {
+                 recEl.className = 'text-lg font-semibold text-center mb-4 text-[#8caba8]';
+            } else {
+                 recEl.className = 'text-lg font-semibold text-center mb-4 text-[#d4b59e]';
+            }
+
+            const buttons = document.querySelectorAll('.btn-body-type');
+            buttons.forEach(btn => {
+                btn.classList.remove('btn-active');
+                btn.classList.add('btn-inactive');
+            });
+            buttonElement.classList.remove('btn-inactive');
+            buttonElement.classList.add('btn-active');
+        }
+
+        // ==========================================
+        // Canvas Drawing Logic for T-Shirts
+        // ==========================================
+        function drawTshirtDiagram(canvasId, type) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Draw Human Silhouette Reference (Dashed)
+            ctx.beginPath();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = '#94a3b8'; // slate-400
+            ctx.lineWidth = 2;
+            // Left human side
+            ctx.moveTo(120, 20); // neck top
+            ctx.lineTo(120, 40); // neck base
+            ctx.lineTo(80, 60);  // acromion (肩峰)
+            ctx.lineTo(60, 160); // arm
+            // Right human side
+            ctx.moveTo(160, 20);
+            ctx.lineTo(160, 40);
+            ctx.lineTo(200, 60);
+            ctx.lineTo(220, 160);
+            ctx.stroke();
+
+            // 2. Acromion Points (Red Dots) & Labels
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#ef4444'; // red-500
+            ctx.beginPath(); ctx.arc(80, 60, 4.5, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(200, 60, 4.5, 0, Math.PI*2); ctx.fill();
+
+            ctx.font = 'bold 13px "Segoe UI", sans-serif';
+            ctx.fillStyle = '#ef4444';
+            ctx.fillText('肩峰点', 32, 55);
+            ctx.fillText('肩峰点', 212, 55);
+
+            // 3. Draw T-Shirt Outline & Seams
+            ctx.beginPath();
+            ctx.strokeStyle = '#2d3748';
+            ctx.lineWidth = 2.5;
+            ctx.fillStyle = type === 'regular' ? 'rgba(140, 171, 168, 0.15)' : 'rgba(212, 181, 158, 0.15)';
+
+            if (type === 'regular') {
+                // --- Regular Fit Geometry ---
+                ctx.moveTo(120, 40); // L neck
+                ctx.quadraticCurveTo(140, 55, 160, 40); // Neckline curve
+                ctx.lineTo(200, 60); // R shoulder (stops exactly AT acromion)
+                ctx.lineTo(225, 110); // R sleeve outer
+                ctx.lineTo(195, 125); // R sleeve bottom
+                ctx.lineTo(190, 195); // R body down
+                ctx.lineTo(90, 195);  // Bottom hem
+                ctx.lineTo(85, 125);  // L body up
+                ctx.lineTo(55, 110);  // L sleeve bottom
+                ctx.lineTo(80, 60);   // L sleeve outer (back to acromion)
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw Seams (Dashed)
+                ctx.beginPath();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#6b8a87'; // Darker sage
+                ctx.lineWidth = 2;
+                // Left seam: from acromion down to armpit
+                ctx.moveTo(80, 60);
+                ctx.quadraticCurveTo(95, 85, 85, 125);
+                // Right seam
+                ctx.moveTo(200, 60);
+                ctx.quadraticCurveTo(185, 85, 195, 125);
+                ctx.stroke();
+
+                // Callout Text
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#567572';
+                ctx.font = '13px "Segoe UI", sans-serif';
+                ctx.fillText('← 肩线贴合肩峰', 90, 75);
+
+            } else {
+                // --- Drop Shoulder Geometry ---
+                ctx.moveTo(115, 40); // Slightly wider neck
+                ctx.quadraticCurveTo(140, 55, 165, 40);
+                // Shoulder line extends PAST the acromion (200,60)
+                ctx.lineTo(225, 75); 
+                ctx.lineTo(245, 130); // R sleeve outer
+                ctx.lineTo(210, 145); // R sleeve bottom
+                ctx.lineTo(205, 195); // R body down
+                ctx.lineTo(75, 195);  // Bottom hem
+                ctx.lineTo(70, 145);  // L body up
+                ctx.lineTo(35, 130);  // L sleeve bottom
+                // L shoulder extending past left acromion (80,60)
+                ctx.lineTo(55, 75);   
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Draw Seams (Dashed)
+                ctx.beginPath();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#c29d82'; // Darker sand
+                ctx.lineWidth = 2;
+                // Left seam: starts well below acromion
+                ctx.moveTo(55, 75);
+                ctx.quadraticCurveTo(65, 105, 70, 145);
+                // Right seam
+                ctx.moveTo(225, 75);
+                ctx.quadraticCurveTo(215, 105, 210, 145);
+                ctx.stroke();
+
+                // Callout Text
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#a67c5e';
+                ctx.font = '13px "Segoe UI", sans-serif';
+                ctx.fillText('← 肩线下落', 65, 95);
+            }
+        }
+
+        // Initialize Chart.js Radar Chart & Canvas Diagrams
+        document.addEventListener('DOMContentLoaded', function() {
+            // Draw custom T-shirt diagrams
+            drawTshirtDiagram('canvas-regular', 'regular');
+            drawTshirtDiagram('canvas-drop', 'drop');
+
+            const ctx = document.getElementById('scenarioChart').getContext('2d');
+            
+            // Chart Configuration
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        ['职场/正式', '(Work/Formal)'], 
+                        ['日常/慵懒', '(Casual)'], 
+                        ['街头/潮流', '(Streetwear)'], 
+                        ['显精神/利落', '(Neatness)'], 
+                        ['肢体活动度', '(Mobility)']
+                    ],
+                    datasets: [{
+                        label: '正肩 T恤 (Regular)',
+                        data: [9, 5, 3, 9, 6],
+                        backgroundColor: 'rgba(140, 171, 168, 0.2)', // Sage transparent
+                        borderColor: '#8caba8', // Sage
+                        pointBackgroundColor: '#8caba8',
+                        borderWidth: 2
+                    }, {
+                        label: '落肩 T恤 (Drop Shoulder)',
+                        data: [3, 9, 9, 4, 9],
+                        backgroundColor: 'rgba(212, 181, 158, 0.2)', // Sand transparent
+                        borderColor: '#d4b59e', // Sand
+                        pointBackgroundColor: '#d4b59e',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, /* Crucial for strict container bounding */
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: {
+                                font: {
+                                    family: "'Segoe UI', sans-serif",
+                                    size: 13,
+                                    weight: '600'
+                                },
+                                color: '#4a5568'
+                            },
+                            ticks: {
+                                min: 0,
+                                max: 10,
+                                stepSize: 2,
+                                display: false // hide numbers on the web for cleaner look
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { size: 14, family: "'Segoe UI', sans-serif" },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            titleColor: '#2d3748',
+                            bodyColor: '#2d3748',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            boxPadding: 4,
+                            callbacks: {
+                                // Format tooltip to handle array labels
+                                title: function(context) {
+                                    return context[0].label.replace(/,/g, ' ');
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+
+        // ==========================================
+        // ✨ Gemini API Integration: AI Stylist
+        // ==========================================
+        const apiKey = "AIzaSyBRcyFR29uw3g50kVC9YN6Vh3vFM6IK_dY"; 
+
+        async function fetchGeminiWithRetry(prompt, retries = 5) {
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            const systemInstruction = "你是一位专业的时尚穿搭顾问。你的任务是根据用户的身材描述、搭配需求或场合，推荐最合适的T恤版型（必须明确推荐‘正肩’或‘落肩’）。语气要专业、亲切且鼓励人。回答简明扼要，直接给出结论和几点搭配建议。使用简单的文字排版，可以使用emoji，不需要太复杂的markdown，尽量使用列表结构。";
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP 请求错误! 状态码: ${response.status}`);
+                    }
+                    
+                    const result = await response.json();
+                    return result.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        function parseSimpleMarkdown(text) {
+            let html = text.replace(/\*\*(.*?)\*\*/g, '<strong class="text-[#2d3748]">$1</strong>');
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            return html;
+        }
+
+        document.getElementById('ai-submit-btn').addEventListener('click', async () => {
+            const inputEl = document.getElementById('ai-prompt-input');
+            const submitBtn = document.getElementById('ai-submit-btn');
+            const loadingEl = document.getElementById('ai-loading');
+            const resultContainer = document.getElementById('ai-result-container');
+            const resultContent = document.getElementById('ai-result-content');
+            const errorEl = document.getElementById('ai-error');
+            
+            const prompt = inputEl.value.trim();
+            if (!prompt) {
+                inputEl.focus();
+                return;
+            }
+
+            // 更新 UI 状态：加载中
+            inputEl.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            loadingEl.classList.remove('hidden');
+            loadingEl.classList.add('flex');
+            resultContainer.classList.add('hidden');
+            errorEl.classList.add('hidden');
+            resultContent.innerHTML = '';
+
+            try {
+                const responseText = await fetchGeminiWithRetry(prompt);
+                
+                // 更新 UI 状态：请求成功
+                resultContent.innerHTML = parseSimpleMarkdown(responseText);
+                resultContainer.classList.remove('hidden');
+            } catch (error) {
+                // 更新 UI 状态：请求失败
+                errorEl.innerText = "抱歉，AI 造型师暂时开小差了，请稍后再试。(" + error.message + ")";
+                errorEl.classList.remove('hidden');
+            } finally {
+                // 恢复 UI 交互
+                inputEl.disabled = false;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                loadingEl.classList.add('hidden');
+                loadingEl.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>
